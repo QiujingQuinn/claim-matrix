@@ -17,7 +17,7 @@ Use a currently security-patched Python from the verified platform matrix below.
 | Windows | Deferred | Deferred | Deferred | Passed |
 | macOS | Deferred | Deferred | Deferred | Passed |
 
-The table records the automated build/install/test results of [CI run 2](https://github.com/QiujingQuinn/claim-matrix/actions/runs/48484261914), not a certification of all installations or browser interactions. Six deferred jobs could not obtain a Python build meeting the security floor; software tests did not run in those jobs. The required CI matrix covers the six passing combinations; see [Actions](https://github.com/QiujingQuinn/claim-matrix/actions) for the actual status of the current commit. Deferred combinations remain unverified, not known incompatible. Qualification floors remain 3.11.18, 3.12.16, 3.13.18 and 3.14.11 respectively; use current security patches and recheck advisories.
+The table records the automated build/install/test results of [CI run 3](https://github.com/QiujingQuinn/claim-matrix/actions/runs/48487784100), not a certification of all installations or browser interactions. Six deferred jobs could not obtain a Python build meeting the security floor; software tests did not run in those jobs. The required CI matrix covers the six passing combinations; see [Actions](https://github.com/QiujingQuinn/claim-matrix/actions) for the actual status of the current commit. Deferred combinations remain unverified, not known incompatible. Qualification floors remain 3.11.18, 3.12.16, 3.13.18 and 3.14.11 respectively; use current security patches and recheck advisories.
 
 ```sh
 python -m venv .venv

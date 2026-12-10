@@ -17,7 +17,7 @@
 | Windows | 待补测 | 待补测 | 待补测 | 通过 |
 | macOS | 待补测 | 待补测 | 待补测 | 通过 |
 
-表中记录 [第二轮 CI](https://github.com/QiujingQuinn/claim-matrix/actions/runs/48484261914) 的自动化构建、安装与测试结果，不代表所有安装环境或浏览器交互已获认证。六组待补测任务因无法取得满足安全基线的 Python 制品而未执行软件测试。正式 CI 矩阵覆盖六组已通过组合；当前提交的实际状态以 [Actions](https://github.com/QiujingQuinn/claim-matrix/actions) 为准。待补测组合尚未验证，并非已知不兼容。验收下限仍分别为 3.11.18、3.12.16、3.13.18 和 3.14.11；应安装当前安全补丁并复核安全公告。
+表中记录 [第三轮 CI](https://github.com/QiujingQuinn/claim-matrix/actions/runs/48487784100) 的自动化构建、安装与测试结果，不代表所有安装环境或浏览器交互已获认证。六组待补测任务因无法取得满足安全基线的 Python 制品而未执行软件测试。正式 CI 矩阵覆盖六组已通过组合；当前提交的实际状态以 [Actions](https://github.com/QiujingQuinn/claim-matrix/actions) 为准。待补测组合尚未验证，并非已知不兼容。验收下限仍分别为 3.11.18、3.12.16、3.13.18 和 3.14.11；应安装当前安全补丁并复核安全公告。
 
 ```sh
 python -m venv .venv

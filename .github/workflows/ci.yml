@@ -51,3 +51,48 @@ jobs:
           if [ -f "$RUNNER_TEMP/claim-matrix-qualified/qualification.log" ]; then
             cat "$RUNNER_TEMP/claim-matrix-qualified/qualification.log"
           fi
+      - name: Retain qualified release wheel and checksum
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.os == 'ubuntu-latest' && matrix.python == '3.14'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: claim-matrix-v0.1.0-qualified-wheel
+          path: |
+            ${{ runner.temp }}/claim-matrix-qualified/qiujing_claim_matrix-0.1.0-py3-none-any.whl
+            ${{ runner.temp }}/claim-matrix-qualified/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7
+  security-report:
+    # Report completion is not a security clearance. Findings need human review.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '>=3.14.11 <3.15.0'
+          check-latest: true
+      - name: Install isolated audit tools
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/cm-audit"
+          "$RUNNER_TEMP/cm-audit/bin/python" -m pip install --only-binary=:all: bandit==1.9.4 pip-audit==2.10.1
+          "$RUNNER_TEMP/cm-audit/bin/python" -m pip freeze
+      - name: Report static findings (review independently)
+        shell: bash
+        run: |
+          "$RUNNER_TEMP/cm-audit/bin/bandit" -r src/claim_matrix scripts -f json -o "$RUNNER_TEMP/cm-bandit.json" --exit-zero
+          cat "$RUNNER_TEMP/cm-bandit.json"
+          python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert not r["errors"], r["errors"]' "$RUNNER_TEMP/cm-bandit.json"
+      - name: Report build dependency advisories (review independently)
+        shell: bash
+        run: |
+          printf 'setuptools==84.2.1\n' > "$RUNNER_TEMP/cm-build-requirements.txt"
+          rc=0
+          "$RUNNER_TEMP/cm-audit/bin/pip-audit" --no-deps --disable-pip -r "$RUNNER_TEMP/cm-build-requirements.txt" -f json -o "$RUNNER_TEMP/cm-sca.json" || rc=$?
+          cat "$RUNNER_TEMP/cm-sca.json"
+          echo "pip-audit exit code: $rc (1 indicates findings, not a clean audit)"
+          test "$rc" -le 1
+          python -c 'import json,sys; r=json.load(open(sys.argv[1])); d=r["dependencies"]; assert len(d)==1 and d[0]["name"]=="setuptools" and d[0]["version"]=="84.2.1" and "vulns" in d[0], d' "$RUNNER_TEMP/cm-sca.json"

@@ -9,6 +9,15 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python: ['3.11', '3.12', '3.13', '3.14']
+        include:
+          - python: '3.11'
+            python_range: '>=3.11.18 <3.12.0'
+          - python: '3.12'
+            python_range: '>=3.12.16 <3.13.0'
+          - python: '3.13'
+            python_range: '>=3.13.18 <3.14.0'
+          - python: '3.14'
+            python_range: '>=3.14.11 <3.15.0'
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -16,7 +25,20 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
-          python-version: ${{ matrix.python }}
+          python-version: ${{ matrix.python_range }}
           check-latest: true
-      - run: "python -m pip download --no-deps --only-binary=:all: setuptools==84.2.1 --dest backend"
-      - run: python scripts/qualify.py . backend/setuptools-84.2.1-py3-none-any.whl qualified-output
+      - name: Download verified build backend
+        shell: bash
+        run: |
+          python -m pip download --no-deps --only-binary=:all: setuptools==84.2.1 --dest "$RUNNER_TEMP/claim-matrix-backend"
+      - name: Qualify in isolated runner directory
+        shell: bash
+        run: |
+          python scripts/qualify.py . "$RUNNER_TEMP/claim-matrix-backend/setuptools-84.2.1-py3-none-any.whl" "$RUNNER_TEMP/claim-matrix-qualified"
+      - name: Show qualification log if present
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "$RUNNER_TEMP/claim-matrix-qualified/qualification.log" ]; then
+            cat "$RUNNER_TEMP/claim-matrix-qualified/qualification.log"
+          fi

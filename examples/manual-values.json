@@ -1,0 +1,12 @@
+{
+  "entity": "PRODUCT-X-V2",
+  "predicate": "commercial_warranty_months",
+  "value": 12,
+  "unit": "month",
+  "market": "M1",
+  "channel_scope": "direct",
+  "interval": {
+    "valid_from": "2026-01-01",
+    "valid_to_exclusive": "2027-01-01"
+  }
+}

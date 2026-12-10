@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "Claim Matrix: Claim and Evidence Governance Toolkit"
+type: software
+authors:
+  - name: "秋鲸 Quinn"
+version: "0.1.0"
+abstract: "Local deterministic claim and evidence governance toolkit."
+license: Apache-2.0

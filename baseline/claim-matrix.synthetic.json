@@ -1,0 +1,318 @@
+{
+  "nature": "Simulation: all entities, documents, dates and claims are fictional",
+  "as_of": "2026-12-08",
+  "claims": [
+    {
+      "claim_id": "CL-01",
+      "version": 1,
+      "entity_id": "PRODUCT-X-V2",
+      "predicate": "commercial_warranty_months",
+      "value": 12,
+      "unit": "month",
+      "qualifiers": {
+        "market": "M1",
+        "channel_scope": "direct",
+        "valid_from": "2026-01-01",
+        "valid_to_exclusive": "2027-01-01"
+      },
+      "required_parts": [
+        "entity",
+        "predicate",
+        "unit",
+        "value",
+        "market",
+        "channel_scope",
+        "interval"
+      ],
+      "status": "verified",
+      "publication_status": "approved",
+      "disclosable": true,
+      "next_review_at": "2026-12-20",
+      "owner": "service"
+    },
+    {
+      "claim_id": "CL-02",
+      "version": 1,
+      "entity_id": "PRODUCT-X-V2",
+      "predicate": "commercial_warranty_months",
+      "value": 24,
+      "unit": "month",
+      "qualifiers": {
+        "market": "M2",
+        "channel_scope": "direct",
+        "valid_from": "2026-01-01",
+        "valid_to_exclusive": "2027-01-01"
+      },
+      "required_parts": [
+        "entity",
+        "predicate",
+        "unit",
+        "value",
+        "market",
+        "channel_scope",
+        "interval"
+      ],
+      "status": "verified",
+      "publication_status": "approved",
+      "disclosable": true,
+      "next_review_at": "2026-12-20",
+      "owner": "service"
+    },
+    {
+      "claim_id": "CL-03",
+      "version": 1,
+      "entity_id": "PRODUCT-X-V2",
+      "predicate": "measured_runtime",
+      "value": 10,
+      "unit": "hour",
+      "qualifiers": {
+        "market": "M1",
+        "channel_scope": "direct",
+        "test_profile": "T1",
+        "modality": "measured",
+        "valid_from": "2026-01-01",
+        "valid_to_exclusive": "2027-01-01"
+      },
+      "required_parts": [
+        "entity",
+        "predicate",
+        "unit",
+        "value",
+        "market",
+        "channel_scope",
+        "interval",
+        "test_profile",
+        "modality"
+      ],
+      "status": "verified",
+      "publication_status": "approved",
+      "disclosable": true,
+      "next_review_at": "2026-12-20",
+      "owner": "quality"
+    },
+    {
+      "claim_id": "CL-04",
+      "version": 1,
+      "entity_id": "PRODUCT-X-V2",
+      "predicate": "market_leadership",
+      "value": 1,
+      "unit": "rank",
+      "qualifiers": {
+        "market": "M1",
+        "channel_scope": "direct",
+        "valid_from": "2026-01-01",
+        "valid_to_exclusive": "2027-01-01"
+      },
+      "required_parts": [
+        "entity",
+        "predicate",
+        "unit",
+        "value",
+        "market",
+        "channel_scope",
+        "interval"
+      ],
+      "status": "unknown",
+      "publication_status": "draft",
+      "disclosable": false,
+      "next_review_at": "2026-12-20",
+      "owner": "brand"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EV-01",
+      "origin_group": "policy-M1",
+      "locator": "fictional policy §2",
+      "access_scope": "public",
+      "valid_from": "2026-01-01",
+      "valid_to_exclusive": "2027-01-01",
+      "available": true
+    },
+    {
+      "evidence_id": "EV-02",
+      "origin_group": "policy-M2",
+      "locator": "fictional policy §2",
+      "access_scope": "public",
+      "valid_from": "2026-01-01",
+      "valid_to_exclusive": "2027-01-01",
+      "available": true
+    },
+    {
+      "evidence_id": "EV-03",
+      "origin_group": "test-run-T1",
+      "locator": "fictional test table row 4",
+      "access_scope": "public",
+      "valid_from": "2026-01-01",
+      "valid_to_exclusive": "2027-01-01",
+      "available": true
+    },
+    {
+      "evidence_id": "EV-04",
+      "origin_group": "test-run-T1",
+      "locator": "fictional protocol §3",
+      "access_scope": "public",
+      "valid_from": "2026-01-01",
+      "valid_to_exclusive": "2027-01-01",
+      "available": true
+    },
+    {
+      "evidence_id": "EV-05",
+      "origin_group": "policy-M1",
+      "locator": "fictional syndicated policy copy",
+      "access_scope": "public",
+      "valid_from": "2026-01-01",
+      "valid_to_exclusive": "2027-01-01",
+      "available": true
+    },
+    {
+      "evidence_id": "EV-06",
+      "origin_group": "retailer-conflict",
+      "locator": "fictional direct-channel listing",
+      "access_scope": "public",
+      "valid_from": "2026-01-01",
+      "valid_to_exclusive": "2027-01-01",
+      "available": true
+    }
+  ],
+  "claim_evidence": [
+    {
+      "claim_id": "CL-01",
+      "version": 1,
+      "evidence_id": "EV-01",
+      "support_status": "supports",
+      "reviewed": true,
+      "scope_match": true,
+      "covers": [
+        "entity",
+        "predicate",
+        "unit",
+        "value",
+        "market",
+        "channel_scope",
+        "interval"
+      ]
+    },
+    {
+      "claim_id": "CL-01",
+      "version": 1,
+      "evidence_id": "EV-05",
+      "support_status": "supports",
+      "reviewed": true,
+      "scope_match": true,
+      "covers": [
+        "entity",
+        "predicate",
+        "unit",
+        "value",
+        "market",
+        "channel_scope",
+        "interval"
+      ]
+    },
+    {
+      "claim_id": "CL-02",
+      "version": 1,
+      "evidence_id": "EV-02",
+      "support_status": "supports",
+      "reviewed": true,
+      "scope_match": true,
+      "covers": [
+        "entity",
+        "predicate",
+        "unit",
+        "value",
+        "market",
+        "channel_scope",
+        "interval"
+      ]
+    },
+    {
+      "claim_id": "CL-03",
+      "version": 1,
+      "evidence_id": "EV-03",
+      "support_status": "partial",
+      "reviewed": true,
+      "scope_match": true,
+      "covers": [
+        "entity",
+        "predicate",
+        "unit",
+        "value",
+        "modality"
+      ]
+    },
+    {
+      "claim_id": "CL-03",
+      "version": 1,
+      "evidence_id": "EV-04",
+      "support_status": "partial",
+      "reviewed": true,
+      "scope_match": true,
+      "covers": [
+        "market",
+        "channel_scope",
+        "interval",
+        "test_profile"
+      ]
+    }
+  ],
+  "approved_sets": [
+    {
+      "claim_id": "CL-01",
+      "version": 1,
+      "evidence_ids": [
+        "EV-01"
+      ],
+      "jointly_sufficient": true
+    },
+    {
+      "claim_id": "CL-02",
+      "version": 1,
+      "evidence_ids": [
+        "EV-02"
+      ],
+      "jointly_sufficient": true
+    },
+    {
+      "claim_id": "CL-03",
+      "version": 1,
+      "evidence_ids": [
+        "EV-03",
+        "EV-04"
+      ],
+      "jointly_sufficient": true
+    }
+  ],
+  "conflicts": [],
+  "publications": [
+    {
+      "content_id": "WEB-M1",
+      "content_version": 1,
+      "channel_id": "web",
+      "claim_id": "CL-01",
+      "version": 1
+    },
+    {
+      "content_id": "FAQ-M1",
+      "content_version": 1,
+      "channel_id": "faq",
+      "claim_id": "CL-01",
+      "version": 1
+    },
+    {
+      "content_id": "FAQ-M1",
+      "content_version": 1,
+      "channel_id": "faq",
+      "claim_id": "CL-03",
+      "version": 1
+    },
+    {
+      "content_id": "WEB-M2",
+      "content_version": 1,
+      "channel_id": "web",
+      "claim_id": "CL-02",
+      "version": 1
+    }
+  ]
+}

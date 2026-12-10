@@ -2,11 +2,28 @@
 
 **Version:** 0.1.0 · **Author:** 秋鲸 Quinn · [中文](README.zh-CN.md)
 
+[![Release v0.1.0](https://img.shields.io/badge/release-v0.1.0-blue)](https://github.com/QiujingQuinn/claim-matrix/releases/tag/v0.1.0) [![CI](https://github.com/QiujingQuinn/claim-matrix/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/QiujingQuinn/claim-matrix/actions/workflows/ci.yml) [![Code license](https://img.shields.io/badge/code-Apache--2.0-blue)](LICENSING.md)
+
+**First release: 2026-12-10** · [Download release](https://github.com/QiujingQuinn/claim-matrix/releases/tag/v0.1.0) · [Quick start](START-HERE.md) · [Tagged source](https://github.com/QiujingQuinn/claim-matrix/tree/v0.1.0) · [Report a vulnerability privately](https://github.com/QiujingQuinn/claim-matrix/security/advisories/new)
+
 An offline claim and evidence governance toolkit for researchers, developers and enterprise editors. Register scoped, versioned assertions and human-reviewed evidence mappings; run publication preflight, compare manually entered field values and identify registered downstream content. It does not verify evidence authenticity, read actual website text, determine legal compliance or prove GEO effects. All demo records are fictional. No third-party runtime package, network or paid API is required. Single-user IPv4 loopback UI; not a production security boundary. Do not expose it to a network or process sensitive data.
+
+## Core workflow
+
+Register claims and evidence → human review of mappings → publication preflight → save revisions and query registered dependencies. Import/export exchanges records; it does not collect pages or establish truth.
+
+```mermaid
+flowchart LR
+  A[Claim registry] --> C[Reviewed evidence mapping]
+  B[Evidence registry] --> C
+  C --> D[Publication preflight]
+  D --> E[Review or block]
+  C --> F[Version snapshots and dependency queries]
+```
 
 ## Install and start
 
-Use a currently security-patched Python from the verified platform matrix below. Install the matching verified wheel in a virtual environment; the commands below assume it is in `dist/`. No PyPI installation is claimed. For a source build, see [build instructions](docs/build.md). The required automated qualification matrix and the deferred compatibility targets are distinct.
+Use a currently security-patched Python from the verified platform matrix below. Install the matching verified wheel in a virtual environment; download the [wheel](https://github.com/QiujingQuinn/claim-matrix/releases/download/v0.1.0/qiujing_claim_matrix-0.1.0-py3-none-any.whl) and [SHA256SUMS](https://github.com/QiujingQuinn/claim-matrix/releases/download/v0.1.0/SHA256SUMS) from the [release](https://github.com/QiujingQuinn/claim-matrix/releases/tag/v0.1.0). Verify the digest using [Quick start](START-HERE.md) before installation. Run the commands in the directory containing the wheel; no source checkout or `dist/` is required. No PyPI installation is claimed. For a source build, see [build instructions](docs/build.md). The required automated qualification matrix and the deferred compatibility targets are distinct.
 
 
 ### Platform qualification
@@ -17,18 +34,18 @@ Use a currently security-patched Python from the verified platform matrix below.
 | Windows | Deferred | Deferred | Deferred | Passed |
 | macOS | Deferred | Deferred | Deferred | Passed |
 
-The table records the automated build/install/test results of [CI run 3](https://github.com/QiujingQuinn/claim-matrix/actions/runs/48487784100), not a certification of all installations or browser interactions. Six deferred jobs could not obtain a Python build meeting the security floor; software tests did not run in those jobs. The required CI matrix covers the six passing combinations; see [Actions](https://github.com/QiujingQuinn/claim-matrix/actions) for the actual status of the current commit. Deferred combinations remain unverified, not known incompatible. Qualification floors remain 3.11.18, 3.12.16, 3.13.18 and 3.14.11 respectively; use current security patches and recheck advisories.
+The table records the automated build/install/test results of [CI run 4](https://github.com/QiujingQuinn/claim-matrix/actions/runs/48489599622), not a certification of all installations or browser interactions. Six deferred jobs could not obtain a Python build meeting the security floor; software tests did not run in those jobs. The required CI matrix covers the six passing combinations; see [Actions](https://github.com/QiujingQuinn/claim-matrix/actions) for the actual status of the current commit. Deferred combinations remain unverified, not known incompatible. Qualification floors remain 3.11.18, 3.12.16, 3.13.18 and 3.14.11 respectively; use current security patches and recheck advisories.
 
 ```sh
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # Linux/macOS: . .venv/bin/activate
-python -m pip install --no-index --no-deps dist/qiujing_claim_matrix-0.1.0-py3-none-any.whl
+python -m pip install --no-index --no-deps qiujing_claim_matrix-0.1.0-py3-none-any.whl
 claim-matrix --version
 claim-matrix ui --workspace claim-matrix-workspace.sqlite3
 ```
 
-Open `http://127.0.0.1:8765/` in your browser (use `--port 8766` if needed and change the URL). The first workspace is empty. Chinese and English UI share the same workspace and core API. Switch using the header link (page reload; save/export your draft first). Backend diagnostic strings, data keys and user data are not translated. The UI includes a fictional demo: load it and run preflight for four claims, three allowed and one blocked. Demo as-of date remains 2026-12-08. Earlier previews received user acceptance; final artifact interaction requires separate verification. HTTP tests are not browser acceptance.
+Open `http://127.0.0.1:8765/` in your browser (use `--port 8766` if needed and change the URL). The first workspace is empty. Chinese and English UI share the same workspace and core API. Switch using the header link (page reload; save/export your draft first). Backend diagnostic strings, data keys and user data are not translated. The UI includes a fictional demo: load it and run preflight for four claims, three allowed and one blocked. Demo as-of date remains 2026-12-08. On 2026-12-10 the maintainer reported all five Windows browser checks passed on the final CI-qualified wheel (demo preflight, save/reload, language switching, XLSX round trip, rule blocking/history). This is not independent browser certification or verification on other platforms; HTTP tests are not browser tests.
 
 ## Workflow
 
@@ -76,6 +93,10 @@ print(m.audit('2026-12-08'))
 print(m.impact('CL-01', 1))
 print(Workspace('work.sqlite3').get())
 ```
+
+## Release qualification and research basis
+
+[CI run 4](https://github.com/QiujingQuinn/claim-matrix/actions/runs/48489599622), fixed source commit `07869824438639e75db5d5c403f1f49295019a53`: all six environments passed 152 automated tests and 33 original synthetic assertions each, plus a separate security report job. Bandit reported three low-severity findings and no medium/high findings; pip-audit returned no advisory for the specified build dependency but does not negate the known build risk disclosed in [SECURITY.md](SECURITY.md). Report completion is not security certification. Research basis: [Enterprise GEO Engineering Practice (V)](https://github.com/QiujingQuinn/qiujing-research/blob/main/GEO/engineering-practice/05/brand-story-to-claim-matrix.en.md). Software licensing is separate from research copyright; synthetic tests do not prove business or GEO outcomes.
 
 ## Source, testing and licensing
 

@@ -2,11 +2,28 @@
 
 **版本：0.1.0｜作者：秋鲸 Quinn｜[English](README.md)**
 
+[![Release v0.1.0](https://img.shields.io/badge/release-v0.1.0-blue)](https://github.com/QiujingQuinn/claim-matrix/releases/tag/v0.1.0) [![CI](https://github.com/QiujingQuinn/claim-matrix/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/QiujingQuinn/claim-matrix/actions/workflows/ci.yml) [![Code license](https://img.shields.io/badge/code-Apache--2.0-blue)](LICENSING.md)
+
+**首发：2026-12-10** · [下载正式版本](https://github.com/QiujingQuinn/claim-matrix/releases/tag/v0.1.0) · [快速开始](START-HERE.md) · [固定源码](https://github.com/QiujingQuinn/claim-matrix/tree/v0.1.0) · [私密漏洞反馈](https://github.com/QiujingQuinn/claim-matrix/security/advisories/new)
+
 面向开发者、研究者和企业品牌／知识管理人员的本地事实主张及证据治理工具。登记带范围、期限和版本的主张、人工审查过的证据及其映射，进行发布规则预检、人工输入限定值核对和依赖查询。不会自动核实证据真假、理解实际网页内容、判断法律合规或证明 GEO 效果。示例均为虚构；无第三方运行依赖、无需联网或付费 API。单用户、本机 IPv4 回环界面，不是生产级安全边界；不要暴露于公网或处理敏感数据。
+
+## 核心工作流
+
+登记主张和证据 → 人工审核映射 → 发布预检 → 保存版本与查询已登记依赖。导入导出仅交换记录，不自动采集网页或判定事实真伪。
+
+```mermaid
+flowchart LR
+  A[主张登记] --> C[人工审核证据映射]
+  B[证据登记] --> C
+  C --> D[发布预检]
+  D --> E[审核或阻断]
+  C --> F[版本快照与依赖查询]
+```
 
 ## 安装及启动
 
-请使用下方已验证平台矩阵中的 Python 版本，并安装当前安全补丁。在独立虚拟环境安装经核验的对应 Wheel，下方命令假设制品位于 `dist/`。不声称已在 PyPI 发布。源码构建参见[构建说明](docs/build.md)。正式自动化验收矩阵与待补测兼容性目标分开记录。
+请使用下方已验证平台矩阵中的 Python 版本，并安装当前安全补丁。在独立虚拟环境安装经核验的对应 Wheel，从[正式 Release](https://github.com/QiujingQuinn/claim-matrix/releases/tag/v0.1.0)下载 [Wheel](https://github.com/QiujingQuinn/claim-matrix/releases/download/v0.1.0/qiujing_claim_matrix-0.1.0-py3-none-any.whl) 与 [SHA256SUMS](https://github.com/QiujingQuinn/claim-matrix/releases/download/v0.1.0/SHA256SUMS)，先按[快速开始](START-HERE.md)核验哈希。下方命令在含 Wheel 的目录执行，不要求源码或 `dist/`。不声称已在 PyPI 发布。源码构建参见[构建说明](docs/build.md)。正式自动化验收矩阵与待补测兼容性目标分开记录。
 
 
 ### 平台验收
@@ -17,18 +34,18 @@
 | Windows | 待补测 | 待补测 | 待补测 | 通过 |
 | macOS | 待补测 | 待补测 | 待补测 | 通过 |
 
-表中记录 [第三轮 CI](https://github.com/QiujingQuinn/claim-matrix/actions/runs/48487784100) 的自动化构建、安装与测试结果，不代表所有安装环境或浏览器交互已获认证。六组待补测任务因无法取得满足安全基线的 Python 制品而未执行软件测试。正式 CI 矩阵覆盖六组已通过组合；当前提交的实际状态以 [Actions](https://github.com/QiujingQuinn/claim-matrix/actions) 为准。待补测组合尚未验证，并非已知不兼容。验收下限仍分别为 3.11.18、3.12.16、3.13.18 和 3.14.11；应安装当前安全补丁并复核安全公告。
+表中记录 [第四轮 CI](https://github.com/QiujingQuinn/claim-matrix/actions/runs/48489599622) 的自动化构建、安装与测试结果，不代表所有安装环境或浏览器交互已获认证。六组待补测任务因无法取得满足安全基线的 Python 制品而未执行软件测试。正式 CI 矩阵覆盖六组已通过组合；当前提交的实际状态以 [Actions](https://github.com/QiujingQuinn/claim-matrix/actions) 为准。待补测组合尚未验证，并非已知不兼容。验收下限仍分别为 3.11.18、3.12.16、3.13.18 和 3.14.11；应安装当前安全补丁并复核安全公告。
 
 ```sh
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # Linux/macOS: . .venv/bin/activate
-python -m pip install --no-index --no-deps dist/qiujing_claim_matrix-0.1.0-py3-none-any.whl
+python -m pip install --no-index --no-deps qiujing_claim_matrix-0.1.0-py3-none-any.whl
 claim-matrix --version
 claim-matrix ui --workspace claim-matrix-workspace.sqlite3
 ```
 
-浏览器打开 `http://127.0.0.1:8765/`（如端口占用，使用 `--port 8766`，打开相应地址）。页首可切换 English／简体中文，共用本地数据库及业务接口；切换会重新加载页面，请先保存或导出草稿。后端诊断、字段键及用户数据不翻译。首次为无数据空工作区，点击“加载虚构示例”并执行全部预检，应显示 4 条主张、3 条允许、1 条阻断。示例评估日期为 2026-12-08，不自动改为今天。早期预览版已获用户验收，正式制品交互需独立验证。后端 HTTP 通过不等于浏览器通过。
+浏览器打开 `http://127.0.0.1:8765/`（如端口占用，使用 `--port 8766`，打开相应地址）。页首可切换 English／简体中文，共用本地数据库及业务接口；切换会重新加载页面，请先保存或导出草稿。后端诊断、字段键及用户数据不翻译。首次为无数据空工作区，点击“加载虚构示例”并执行全部预检，应显示 4 条主张、3 条允许、1 条阻断。示例评估日期为 2026-12-08，不自动改为今天。2026-12-10，维护者报告在最终 CI 验收 Wheel 上完成 Windows 浏览器五项操作（示例预检、保存恢复、语言切换、XLSX 往返、规则阻断及历史查询），全部通过。该结果不是独立浏览器认证或其他平台交互验证；HTTP 测试不等于浏览器测试。
 
 ## 企业工作流
 
@@ -76,6 +93,10 @@ print(m.audit('2026-12-08'))
 print(m.impact('CL-01', 1))
 print(Workspace('work.sqlite3').get())
 ```
+
+## 发布验证与研究依据
+
+[第四轮 CI](https://github.com/QiujingQuinn/claim-matrix/actions/runs/48489599622) 固定提交 `07869824438639e75db5d5c403f1f49295019a53`：六组环境各通过 152 项自动化测试及 33 项原始合成断言，另有独立安全报告任务。Bandit 报告 3 项低严重度提示、无中高严重度提示；pip-audit 未返回指定构建依赖的公告，但不否定 [SECURITY.md](SECURITY.md) 中披露的已知构建风险。报告完成不是安全认证。研究依据：[企业 GEO 工程化实践（五）](https://github.com/QiujingQuinn/qiujing-research/blob/main/GEO/engineering-practice/05/brand-story-to-claim-matrix.md)。软件许可与研究文库版权独立；合成测试不能证明真实业务或 GEO 效果。
 
 ## 源码、测试与许可
 

@@ -3,7 +3,13 @@ message: "If you use this software, please cite it using these metadata."
 title: "Claim Matrix: Claim and Evidence Governance Toolkit"
 type: software
 authors:
-  - name: "秋鲸 Quinn"
+  - alias: "秋鲸 Quinn"
 version: "0.1.0"
+date-released: "2026-12-10"
+commit: "07869824438639e75db5d5c403f1f49295019a53"
+repository-code: "https://github.com/QiujingQuinn/claim-matrix"
+url: "https://github.com/QiujingQuinn/claim-matrix/releases/tag/v0.1.0"
 abstract: "Local deterministic claim and evidence governance toolkit."
 license: Apache-2.0
+# The software code license is Apache-2.0; data and documentation are separately licensed.
+# See LICENSING.md.

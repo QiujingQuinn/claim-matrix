@@ -1,9 +1,14 @@
 name: CI
-"on": [push, pull_request]
+"on":
+  push:
+  pull_request:
+  schedule:
+    - cron: '17 4 * * 1' 
 permissions:
   contents: read
 jobs:
   test:
+    if: github.event_name != 'schedule'
     strategy:
       fail-fast: false
       matrix:
@@ -51,19 +56,19 @@ jobs:
           if [ -f "$RUNNER_TEMP/claim-matrix-qualified/qualification.log" ]; then
             cat "$RUNNER_TEMP/claim-matrix-qualified/qualification.log"
           fi
-      - name: Retain qualified release wheel and checksum
+      - name: Retain development qualification wheel and checksum (not a release asset)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.os == 'ubuntu-latest' && matrix.python == '3.14'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: claim-matrix-v0.1.0-qualified-wheel
+          name: development-qualification-${{ github.sha }}
           path: |
             ${{ runner.temp }}/claim-matrix-qualified/qiujing_claim_matrix-0.1.0-py3-none-any.whl
             ${{ runner.temp }}/claim-matrix-qualified/SHA256SUMS
           if-no-files-found: error
           retention-days: 7
   security-report:
-    # Report completion is not a security clearance. Findings need human review.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Report findings, and fail on medium/high static findings or returned dependency advisories.
+    if: (github.event_name == 'push' || github.event_name == 'schedule') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -85,7 +90,7 @@ jobs:
         run: |
           "$RUNNER_TEMP/cm-audit/bin/bandit" -r src/claim_matrix scripts -f json -o "$RUNNER_TEMP/cm-bandit.json" --exit-zero
           cat "$RUNNER_TEMP/cm-bandit.json"
-          python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert not r["errors"], r["errors"]' "$RUNNER_TEMP/cm-bandit.json"
+          python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert not r["errors"], r["errors"]; assert not any(i["issue_severity"] in ("MEDIUM", "HIGH") for i in r["results"]), "Medium/high findings require review"' "$RUNNER_TEMP/cm-bandit.json"
       - name: Report build dependency advisories (review independently)
         shell: bash
         run: |
@@ -94,5 +99,5 @@ jobs:
           "$RUNNER_TEMP/cm-audit/bin/pip-audit" --no-deps --disable-pip -r "$RUNNER_TEMP/cm-build-requirements.txt" -f json -o "$RUNNER_TEMP/cm-sca.json" || rc=$?
           cat "$RUNNER_TEMP/cm-sca.json"
           echo "pip-audit exit code: $rc (1 indicates findings, not a clean audit)"
-          test "$rc" -le 1
+          test "$rc" -eq 0
           python -c 'import json,sys; r=json.load(open(sys.argv[1])); d=r["dependencies"]; assert len(d)==1 and d[0]["name"]=="setuptools" and d[0]["version"]=="84.2.1" and "vulns" in d[0], d' "$RUNNER_TEMP/cm-sca.json"

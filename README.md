@@ -6,7 +6,18 @@ An offline claim and evidence governance toolkit for researchers, developers and
 
 ## Install and start
 
-Use a currently security-patched Python 3.11–3.14 (compatibility target). Install the matching verified wheel in a virtual environment; the commands below assume it is in `dist/`. No PyPI installation is claimed. For a source build, see [build instructions](docs/build.md). macOS and the full compatibility matrix have not yet been verified.
+Use a currently security-patched Python from the verified platform matrix below. Install the matching verified wheel in a virtual environment; the commands below assume it is in `dist/`. No PyPI installation is claimed. For a source build, see [build instructions](docs/build.md). The required automated qualification matrix and the deferred compatibility targets are distinct.
+
+
+### Platform qualification
+
+| OS | Python 3.11 | Python 3.12 | Python 3.13 | Python 3.14 |
+|---|---|---|---|---|
+| Linux | Passed | Passed | Passed | Passed |
+| Windows | Deferred | Deferred | Deferred | Passed |
+| macOS | Deferred | Deferred | Deferred | Passed |
+
+The table records the automated build/install/test results of [CI run 2](https://github.com/QiujingQuinn/claim-matrix/actions/runs/48484261914), not a certification of all installations or browser interactions. Six deferred jobs could not obtain a Python build meeting the security floor; software tests did not run in those jobs. The required CI matrix covers the six passing combinations; see [Actions](https://github.com/QiujingQuinn/claim-matrix/actions) for the actual status of the current commit. Deferred combinations remain unverified, not known incompatible. Qualification floors remain 3.11.18, 3.12.16, 3.13.18 and 3.14.11 respectively; use current security patches and recheck advisories.
 
 ```sh
 python -m venv .venv
@@ -68,7 +79,7 @@ print(Workspace('work.sqlite3').get())
 
 ## Source, testing and licensing
 
-After verified installation, run `python -m unittest discover -s tests -v` and `python baseline/validate_claim_matrix.py`. Optional `tests/browser_smoke.py` requires Playwright/Chromium; `tests/comparator_optional.py` uses jsonschema and openpyxl, which are not runtime dependencies. See [data contract](docs/data-contract.md). A fixed-version Open Knowledge 0.13.0 comparison was executed against a5; differences in task semantics prevent an overall ranking. The package does not check original evidence-file hashes or automate semantic fact checking. CI is configured but not remotely run. License scope: Apache-2.0 code, CC0-1.0 synthetic examples, CC BY 4.0 documentation, see [LICENSING.md](LICENSING.md). All bundled examples are fictional.
+After verified installation, run `python -m unittest discover -s tests -v` and `python baseline/validate_claim_matrix.py`. Optional `tests/browser_smoke.py` requires Playwright/Chromium; `tests/comparator_optional.py` uses jsonschema and openpyxl, which are not runtime dependencies. See [data contract](docs/data-contract.md). A fixed-version Open Knowledge 0.13.0 comparison was executed against a5; differences in task semantics prevent an overall ranking. The package does not check original evidence-file hashes or automate semantic fact checking. Remote CI results and unverified targets are documented in Platform qualification above. License scope: Apache-2.0 code, CC0-1.0 synthetic examples, CC BY 4.0 documentation, see [LICENSING.md](LICENSING.md). All bundled examples are fictional.
 
 ## Input limits
 Unknown required-part names and malformed manual values are rejected. XLSX import limits XML depth to 64, nodes to 300,000 per parsed part, and cell text to 32,767 characters. Export validates generated parts and preserves carriage returns. The schema version remains 1; previously accepted malformed snapshots may require manual correction. No automatic migration or semantic truth check.

@@ -6,7 +6,18 @@
 
 ## 安装及启动
 
-目标兼容 Python 3.11–3.14，请使用已安装当前安全补丁的版本。在独立虚拟环境安装经核验的对应 Wheel，下方命令假设制品位于 `dist/`。不声称已在 PyPI 发布。源码构建参见[构建说明](docs/build.md)。macOS 及完整兼容矩阵尚未验证。
+请使用下方已验证平台矩阵中的 Python 版本，并安装当前安全补丁。在独立虚拟环境安装经核验的对应 Wheel，下方命令假设制品位于 `dist/`。不声称已在 PyPI 发布。源码构建参见[构建说明](docs/build.md)。正式自动化验收矩阵与待补测兼容性目标分开记录。
+
+
+### 平台验收
+
+| 系统 | Python 3.11 | Python 3.12 | Python 3.13 | Python 3.14 |
+|---|---|---|---|---|
+| Linux | 通过 | 通过 | 通过 | 通过 |
+| Windows | 待补测 | 待补测 | 待补测 | 通过 |
+| macOS | 待补测 | 待补测 | 待补测 | 通过 |
+
+表中记录 [第二轮 CI](https://github.com/QiujingQuinn/claim-matrix/actions/runs/48484261914) 的自动化构建、安装与测试结果，不代表所有安装环境或浏览器交互已获认证。六组待补测任务因无法取得满足安全基线的 Python 制品而未执行软件测试。正式 CI 矩阵覆盖六组已通过组合；当前提交的实际状态以 [Actions](https://github.com/QiujingQuinn/claim-matrix/actions) 为准。待补测组合尚未验证，并非已知不兼容。验收下限仍分别为 3.11.18、3.12.16、3.13.18 和 3.14.11；应安装当前安全补丁并复核安全公告。
 
 ```sh
 python -m venv .venv
@@ -68,7 +79,7 @@ print(Workspace('work.sqlite3').get())
 
 ## 源码、测试与许可
 
-经验证安装后执行 `python -m unittest discover -s tests -v`、`python baseline/validate_claim_matrix.py`。可选 `tests/browser_smoke.py` 使用 Playwright/Chromium，`tests/comparator_optional.py` 使用 jsonschema 和 openpyxl，均非运行依赖。参见[数据契约](docs/data-contract.md)。a5 已与固定版本 Open Knowledge 0.13.0 实际比较，但任务语义不同，不作总体排名。本工具不校验证据原文件哈希，不自动进行语义事实核查。CI 仅配置，未远端执行。许可范围为 Apache-2.0 代码、CC0-1.0 合成示例、CC BY 4.0 文档，详见 [LICENSING.md](LICENSING.md)。内置示例全部为虚构数据。
+经验证安装后执行 `python -m unittest discover -s tests -v`、`python baseline/validate_claim_matrix.py`。可选 `tests/browser_smoke.py` 使用 Playwright/Chromium，`tests/comparator_optional.py` 使用 jsonschema 和 openpyxl，均非运行依赖。参见[数据契约](docs/data-contract.md)。a5 已与固定版本 Open Knowledge 0.13.0 实际比较，但任务语义不同，不作总体排名。本工具不校验证据原文件哈希，不自动进行语义事实核查。远端 CI 结果及未验证目标见上方平台验收。许可范围为 Apache-2.0 代码、CC0-1.0 合成示例、CC BY 4.0 文档，详见 [LICENSING.md](LICENSING.md)。内置示例全部为虚构数据。
 
 ## 输入限制
 拒绝无法映射到实际字段的必要项及无效人工输入。XLSX 导入限制 XML 深度为64、每解析部件节点为30万、单元格文本为32767字符；导出校验生成部件并保留回车字符。数据契约仍为 v1；以前被误接受的不规范快照需要人工修正，不自动迁移或判断语义真伪。
